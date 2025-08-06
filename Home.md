@@ -27,6 +27,4 @@ Maintained by DevOps Engineers, for DevOps Engineers
 
 This project is maintained with ❤️ to help others get the most out of Kubernetes using the simplicity of K3s.
 
-Have feedback or suggestions? [Open an issue](https://github.com/MarlonDeOcampo/issues) or contribute directly!
-
 Let me know if you want to personalize it more or add links/logos.
