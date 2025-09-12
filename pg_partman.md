@@ -5,7 +5,7 @@ sudo apt update
 sudo apt install postgresql-17-partman
 sudo apt install postgresql-17-partman-bgw
 
-
+```
 #!/bin/bash
 # Inserts 1000 rows into partman_test every 30 seconds, using local time
 set -e
@@ -25,3 +25,4 @@ for i in $(seq 1 1000); do
     # Sleep 30 seconds
     sleep 30
 done
+```
