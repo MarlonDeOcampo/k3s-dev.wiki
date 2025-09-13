@@ -42,7 +42,7 @@ PGHOST="localhost"
 PGPORT="5432"
 PGUSER="postgres"
 PGDB="postgres"
-LAG_THRESHOLD=10  # seconds
+LAG_THRESHOLD=600  # seconds
 
 result=$(psql -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$PGDB" -t -A -c "
   SELECT CASE
