@@ -26,3 +26,37 @@ for i in $(seq 1 1000); do
     sleep 30
 done
 ```
+
+```
+ sudo apt install -y socat
+```
+
+```
+psql -h localhost -U postgres -d postgres -c "SELECT 1"
+```
+
+```
+#!/bin/bash
+
+PGHOST="localhost"
+PGPORT="5432"
+PGUSER="postgres"
+PGDB="postgres"
+LAG_THRESHOLD=10  # seconds
+
+result=$(psql -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$PGDB" -t -A -c "
+  SELECT CASE
+    WHEN pg_is_in_recovery() IS TRUE
+         AND pg_last_xact_replay_timestamp() IS NOT NULL
+         AND EXTRACT(EPOCH FROM (now() - pg_last_xact_replay_timestamp())) < $LAG_THRESHOLD
+    THEN '200'
+    ELSE '503'
+  END;
+")
+
+if [[ "$result" == "200" ]]; then
+  echo -e "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nOK"
+else
+  echo -e "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 11\r\n\r\nUnhealthy"
+fi
+```
