@@ -42,6 +42,13 @@ This will add index only on the future partitions not on the existing ones
 CREATE INDEX ON partman.template_public_partman_test (created_at);
 ```
 
+or
+
+```
+CREATE INDEX partman_test_created_payload_idx
+ON partman.template_public_partman_test (created_at, payload);
+```
+
 Add index to all existing or previous partitions
 
 ```
